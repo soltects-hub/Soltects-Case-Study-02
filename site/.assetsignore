@@ -1,0 +1,4 @@
+# Cloudflare Workers assets: exclude files that are deployment config/
+# source, not part of the public site, from being served as static assets.
+wrangler.toml
+worker/
