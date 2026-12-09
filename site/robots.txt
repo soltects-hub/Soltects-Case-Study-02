@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.volterraenergy.example/sitemap.xml
+Sitemap: https://volterra.soltects.com/sitemap.xml
