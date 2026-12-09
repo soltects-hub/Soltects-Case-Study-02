@@ -66,15 +66,19 @@
 </nav>
 
 <main id="main">
+  <div class="energy-trail-volt" aria-hidden="true"><div class="energy-trail-volt__fill" data-energy-trail></div></div>
 
   <!-- 01 — Cinematic hero -->
   <section class="hero-volt">
-    <img class="hero-volt__art" src="/images/art/hero-residence.svg" alt="" aria-hidden="true">
+    <img class="hero-volt__art" data-cine-parallax="0.15"
+      src="/images/photos/solar-sunset-371917-2000.webp"
+      srcset="/images/photos/solar-sunset-371917-640.webp 640w, /images/photos/solar-sunset-371917-1200.webp 1200w, /images/photos/solar-sunset-371917-2000.webp 2000w"
+      sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
     <canvas class="hero-volt__canvas" data-ready="false" aria-hidden="true"></canvas>
     <div class="hero-volt__scrim" aria-hidden="true"></div>
     <div class="hero-volt__content">
       <span class="hero-volt__eyebrow" data-reveal-volt="rise">Clean Energy, Engineered</span>
-      <h1 class="hero-volt__headline" data-reveal-volt="rise">Powering <em>what's</em> next.</h1>
+      <h1 class="hero-volt__headline" data-reveal-volt="rise" data-split-volt>Powering <em>what's</em> next.</h1>
       <p class="hero-volt__sub" data-reveal-volt="rise">Solar, storage, and EV infrastructure designed as one connected system — for homes, businesses, and the grid they share.</p>
       <div class="hero-volt__actions" data-reveal-volt="rise">
         <a class="btn-volt btn-volt--solid" href="/contact.html">Start a Consultation</a>
@@ -92,12 +96,15 @@
     <div class="wrap-volt split-volt">
       <div data-reveal-volt="rise">
         <span class="section-volt__eyebrow">Our Premise</span>
-        <h2 class="section-volt__head">Energy should work quietly, in the background, for decades.</h2>
+        <h2 class="section-volt__head" data-split-volt>Energy should work quietly, in the background, for decades.</h2>
         <p class="prose-volt" style="margin-top:1.5rem">VOLTERRA designs solar, storage, and charging systems as a single piece of infrastructure — not a pile of separate products. Every installation is specified for the building it serves and the decades it needs to last.</p>
         <a class="link" href="/about.html" style="display:inline-block;margin-top:1rem">More about VOLTERRA →</a>
       </div>
-      <div class="art-frame-volt art-frame-volt--wide" data-reveal-volt="rise">
-        <img src="/images/art/solar-geometry.svg" alt="Abstract geometric illustration of layered solar panel arrays" loading="lazy">
+      <div class="art-frame-volt art-frame-volt--wide cine-zoom-volt" data-reveal-volt="rise">
+        <img src="/images/photos/commercial-glass-2467168-1200.webp"
+          srcset="/images/photos/commercial-glass-2467168-640.webp 640w, /images/photos/commercial-glass-2467168-1200.webp 1200w, /images/photos/commercial-glass-2467168-2000.webp 2000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Modern glass commercial building facade, representing engineered infrastructure built to last" loading="lazy">
       </div>
     </div>
   </section>
@@ -114,12 +121,15 @@
   <!-- 04 — Residential solutions -->
   <section class="section-volt section-volt--ivory" id="residential">
     <div class="wrap-volt split-volt">
-      <div class="art-frame-volt" data-reveal-volt="rise">
-        <img src="/images/art/hero-residence.svg" alt="Line illustration of a residential home with a rooftop solar array" loading="lazy">
+      <div class="art-frame-volt cine-zoom-volt" data-reveal-volt="rise">
+        <img src="/images/photos/residence-dusk-1396122-1200.webp"
+          srcset="/images/photos/residence-dusk-1396122-640.webp 640w, /images/photos/residence-dusk-1396122-1200.webp 1200w, /images/photos/residence-dusk-1396122-2000.webp 2000w"
+          sizes="(max-width: 860px) 100vw, 42vw"
+          alt="Upscale residential home exterior at dusk" loading="lazy">
       </div>
       <div data-reveal-volt="rise">
         <span class="section-volt__eyebrow">Residential Solar</span>
-        <h2 class="section-volt__head">Rooftop systems sized for how your home actually uses energy.</h2>
+        <h2 class="section-volt__head" data-split-volt>Rooftop systems sized for how your home actually uses energy.</h2>
         <p class="prose-volt" style="margin-top:1.5rem">From a first design consultation through permitting, installation, and monitoring — a single team owns the outcome, not a chain of subcontractors.</p>
         <a class="btn-volt btn-volt--outline" href="/residential-solar.html" style="margin-top:1.5rem">Explore Residential Solar</a>
       </div>
@@ -131,22 +141,26 @@
     <div class="wrap-volt split-volt split-volt--reverse">
       <div data-reveal-volt="rise">
         <span class="section-volt__eyebrow">Commercial Solar</span>
-        <h2 class="section-volt__head">Rooftop and ground-mount arrays engineered around your operating hours.</h2>
+        <h2 class="section-volt__head" data-split-volt>Rooftop and ground-mount arrays engineered around your operating hours.</h2>
         <p class="prose-volt" style="margin-top:1.5rem">Commercial energy use rarely looks like a textbook curve. VOLTERRA models real load profiles before specifying a single panel.</p>
         <a class="btn-volt btn-volt--outline" href="/commercial-solar.html" style="margin-top:1.5rem">Explore Commercial Solar</a>
       </div>
-      <div class="art-frame-volt" data-reveal-volt="rise">
-        <img src="/images/art/commercial-rooftop.svg" alt="Line illustration of a commercial rooftop solar installation" loading="lazy">
+      <div class="art-frame-volt cine-zoom-volt" data-reveal-volt="rise">
+        <img src="/images/photos/solar-farm-aerial-19205947-1200.webp"
+          srcset="/images/photos/solar-farm-aerial-19205947-640.webp 640w, /images/photos/solar-farm-aerial-19205947-1200.webp 1200w, /images/photos/solar-farm-aerial-19205947-2000.webp 2000w"
+          sizes="(max-width: 860px) 100vw, 42vw"
+          alt="Aerial view of a large-scale commercial solar installation" loading="lazy">
       </div>
     </div>
   </section>
 
   <!-- 06 — Energy Ecosystem Explorer -->
   <section class="section-volt section-volt--midnight ecosystem-volt" id="ecosystem">
+    <div class="atmos-glow-volt" aria-hidden="true"></div>
     <div class="wrap-volt">
       <div class="section-volt__head-wrap" data-reveal-volt="rise" style="margin-bottom:var(--space-6)">
         <span class="section-volt__eyebrow">The Ecosystem</span>
-        <h2 class="section-volt__head">One connected system — not four separate products.</h2>
+        <h2 class="section-volt__head" data-split-volt>One connected system — not four separate products.</h2>
       </div>
       <div class="ecosystem-volt__layout">
         <div class="ecosystem-volt__nodes" role="tablist" aria-label="Energy ecosystem components" data-reveal-volt="rise">
@@ -192,7 +206,15 @@
     <div class="wrap-volt">
       <div data-reveal-volt="rise" style="margin-bottom:var(--space-6)">
         <span class="section-volt__eyebrow">EV Charging</span>
-        <h2 class="section-volt__head">Charging infrastructure for every driveway, lot, and fleet.</h2>
+        <h2 class="section-volt__head" data-split-volt>Charging infrastructure for every driveway, lot, and fleet.</h2>
+      </div>
+      <div class="cine-band-volt" data-reveal-volt="rise">
+        <img class="cine-band-volt__img" data-cine-parallax="0.08"
+          src="/images/photos/ev-charging-port-9799996-1200.webp"
+          srcset="/images/photos/ev-charging-port-9799996-640.webp 640w, /images/photos/ev-charging-port-9799996-1200.webp 1200w, /images/photos/ev-charging-port-9799996-2000.webp 2000w"
+          sizes="100vw" alt="Premium electric vehicle charging port detail" loading="lazy">
+        <div class="cine-band-volt__scrim" aria-hidden="true"></div>
+        <span class="cine-band-volt__tag">Solar &amp; storage, routed to the driveway</span>
       </div>
       <div class="grid grid-3">
         <div class="card-volt card-volt--feature" data-reveal-volt="rise">
@@ -215,12 +237,15 @@
   <!-- 08 — Battery storage -->
   <section class="section-volt section-volt--raised" id="storage">
     <div class="wrap-volt split-volt split-volt--even">
-      <div class="art-frame-volt" data-reveal-volt="rise">
-        <img src="/images/art/battery-storage.svg" alt="Line illustration of a residential battery storage cabinet" loading="lazy">
+      <div class="art-frame-volt cine-zoom-volt" data-reveal-volt="rise">
+        <img src="/images/photos/energy-towers-dusk-3334038-1200.webp"
+          srcset="/images/photos/energy-towers-dusk-3334038-640.webp 640w, /images/photos/energy-towers-dusk-3334038-1200.webp 1200w, /images/photos/energy-towers-dusk-3334038-2000.webp 2000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Energy infrastructure silhouetted at dusk" loading="lazy">
       </div>
       <div data-reveal-volt="rise">
         <span class="section-volt__eyebrow">Battery Storage</span>
-        <h2 class="section-volt__head">Stored power for the hours the sun isn't shining.</h2>
+        <h2 class="section-volt__head" data-split-volt>Stored power for the hours the sun isn't shining.</h2>
         <p class="prose-volt" style="margin-top:1.5rem">Battery systems hold surplus solar for evening use, backup during outages, and participation in demand-response programs where available.</p>
         <a class="btn-volt btn-volt--outline" href="/battery-storage.html" style="margin-top:1.5rem">Explore Battery Storage</a>
       </div>
@@ -232,7 +257,7 @@
     <div class="wrap-volt" style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:var(--space-5)" data-reveal-volt="rise">
       <div>
         <span class="section-volt__eyebrow">Concept Gallery</span>
-        <h2 class="section-volt__head">Illustrative project concepts</h2>
+        <h2 class="section-volt__head" data-split-volt>Illustrative project concepts</h2>
       </div>
       <div class="gallery-volt__nav">
         <button type="button" data-gallery-prev aria-label="Scroll gallery left">&larr;</button>
@@ -243,12 +268,12 @@
       <p class="prose-volt" style="margin-bottom:var(--space-4)">The following visuals are illustrative concept renderings created for this design project. They do not depict real completed installations.</p>
     </div>
     <div class="gallery-volt__track" data-gallery-track tabindex="0" aria-label="Concept gallery, scrollable">
-      <div class="gallery-volt__item"><img src="/images/art/gallery-1.svg" alt="Concept illustration: residential solar installation" loading="lazy"><span class="gallery-volt__caption">Concept — Residential retrofit</span></div>
-      <div class="gallery-volt__item"><img src="/images/art/gallery-2.svg" alt="Concept illustration: residential rooftop array" loading="lazy"><span class="gallery-volt__caption">Concept — New-build rooftop array</span></div>
-      <div class="gallery-volt__item"><img src="/images/art/gallery-3.svg" alt="Concept illustration: battery storage cabinet install" loading="lazy"><span class="gallery-volt__caption">Concept — Storage-paired residence</span></div>
-      <div class="gallery-volt__item"><img src="/images/art/gallery-4.svg" alt="Concept illustration: EV driveway charging" loading="lazy"><span class="gallery-volt__caption">Concept — Driveway EV charging</span></div>
-      <div class="gallery-volt__item"><img src="/images/art/gallery-5.svg" alt="Concept illustration: commercial rooftop skyline" loading="lazy"><span class="gallery-volt__caption">Concept — Commercial rooftop portfolio</span></div>
-      <div class="gallery-volt__item"><img src="/images/art/gallery-6.svg" alt="Concept illustration: commercial facility" loading="lazy"><span class="gallery-volt__caption">Concept — Mixed-use facility</span></div>
+      <div class="gallery-volt__item"><img src="/images/photos/residence-dusk-1396122-640.webp" srcset="/images/photos/residence-dusk-1396122-640.webp 640w, /images/photos/residence-dusk-1396122-1200.webp 1200w" sizes="(max-width: 640px) 70vw, 420px" alt="Concept: residential exterior at dusk" loading="lazy"><span class="gallery-volt__caption">Concept — Residential retrofit</span></div>
+      <div class="gallery-volt__item"><img src="/images/photos/solar-texture-356049-640.webp" srcset="/images/photos/solar-texture-356049-640.webp 640w, /images/photos/solar-texture-356049-1200.webp 1200w" sizes="(max-width: 640px) 70vw, 420px" alt="Concept: close-up of a solar panel array" loading="lazy"><span class="gallery-volt__caption">Concept — New-build rooftop array</span></div>
+      <div class="gallery-volt__item"><img src="/images/photos/energy-towers-dusk-3334038-640.webp" srcset="/images/photos/energy-towers-dusk-3334038-640.webp 640w, /images/photos/energy-towers-dusk-3334038-1200.webp 1200w" sizes="(max-width: 640px) 70vw, 420px" alt="Concept: energy infrastructure at dusk" loading="lazy"><span class="gallery-volt__caption">Concept — Storage-paired residence</span></div>
+      <div class="gallery-volt__item"><img src="/images/photos/ev-charging-port-9799996-640.webp" srcset="/images/photos/ev-charging-port-9799996-640.webp 640w, /images/photos/ev-charging-port-9799996-1200.webp 1200w" sizes="(max-width: 640px) 70vw, 420px" alt="Concept: EV driveway charging detail" loading="lazy"><span class="gallery-volt__caption">Concept — Driveway EV charging</span></div>
+      <div class="gallery-volt__item"><img src="/images/photos/solar-farm-aerial-19205947-640.webp" srcset="/images/photos/solar-farm-aerial-19205947-640.webp 640w, /images/photos/solar-farm-aerial-19205947-1200.webp 1200w" sizes="(max-width: 640px) 70vw, 420px" alt="Concept: aerial commercial solar installation" loading="lazy"><span class="gallery-volt__caption">Concept — Commercial rooftop portfolio</span></div>
+      <div class="gallery-volt__item"><img src="/images/photos/commercial-glass-2467168-640.webp" srcset="/images/photos/commercial-glass-2467168-640.webp 640w, /images/photos/commercial-glass-2467168-1200.webp 1200w" sizes="(max-width: 640px) 70vw, 420px" alt="Concept: commercial building envelope" loading="lazy"><span class="gallery-volt__caption">Concept — Mixed-use facility</span></div>
     </div>
   </section>
 
@@ -258,7 +283,7 @@
       <div class="wrap-volt" style="width:100%">
         <div style="margin-bottom:var(--space-6)" data-reveal-volt="rise">
           <span class="section-volt__eyebrow">How It Works</span>
-          <h2 class="section-volt__head">From first call to full commissioning.</h2>
+          <h2 class="section-volt__head" data-split-volt>From first call to full commissioning.</h2>
         </div>
         <div class="process-volt__track" data-process-track>
           <div class="process-volt__step">
@@ -297,12 +322,15 @@
     <div class="wrap-volt split-volt" style="grid-template-columns: 5fr 7fr">
       <div data-reveal-volt="rise">
         <span class="section-volt__eyebrow">Energy Management</span>
-        <h2 class="section-volt__head">Software that decides, in real time, where power should go.</h2>
+        <h2 class="section-volt__head" data-split-volt>Software that decides, in real time, where power should go.</h2>
         <p class="prose-volt" style="margin-top:1.5rem">Generation, storage, charging, and household load are coordinated automatically, shifting usage toward the cheapest and cleanest hours available.</p>
         <a class="btn-volt btn-volt--outline" href="/energy-management.html" style="margin-top:1.5rem">Explore Energy Management</a>
       </div>
-      <div class="art-frame-volt art-frame-volt--wide" data-reveal-volt="rise">
-        <img src="/images/art/solar-macro.svg" alt="Macro line illustration of solar cell geometry" loading="lazy">
+      <div class="art-frame-volt art-frame-volt--wide cine-zoom-volt" data-reveal-volt="rise">
+        <img src="/images/photos/data-monitoring-4508751-1200.webp"
+          srcset="/images/photos/data-monitoring-4508751-640.webp 640w, /images/photos/data-monitoring-4508751-1200.webp 1200w, /images/photos/data-monitoring-4508751-2000.webp 2000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Energy monitoring and control room" loading="lazy">
       </div>
     </div>
   </section>
@@ -312,7 +340,7 @@
     <div class="wrap-volt">
       <div data-reveal-volt="rise" style="margin-bottom:var(--space-6)">
         <span class="section-volt__eyebrow">Why Volterra</span>
-        <h2 class="section-volt__head">Four commitments behind every system we design.</h2>
+        <h2 class="section-volt__head" data-split-volt>Four commitments behind every system we design.</h2>
       </div>
       <div class="grid grid-4">
         <div class="card-volt" data-reveal-volt="rise"><h3>One Team, Start to Finish</h3><p>Design, permitting, installation, and support under a single point of accountability.</p></div>
@@ -325,9 +353,10 @@
 
   <!-- 13 — Consultation CTA -->
   <section class="section-volt section-volt--midnight" id="cta">
+    <div class="atmos-glow-volt" aria-hidden="true"></div>
     <div class="wrap-volt center-col-volt" data-reveal-volt="rise">
       <span class="section-volt__eyebrow">Get Started</span>
-      <h2 class="section-volt__head" style="margin-bottom:var(--space-5)">See what a system designed for your property looks like.</h2>
+      <h2 class="section-volt__head" data-split-volt style="margin-bottom:var(--space-5)">See what a system designed for your property looks like.</h2>
       <div class="calculator-volt" style="text-align:left" data-calculator>
         <h3 style="font-size:var(--step-1);margin-bottom:var(--space-4)">Quick Solar Savings Estimate</h3>
         <div class="calculator-volt__grid">

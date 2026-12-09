@@ -66,7 +66,10 @@
 
 <main id="main">
   <section class="hero-volt hero-volt--inner">
-    <img class="hero-volt__art" src="/images/art/hero-residence.svg" alt="" aria-hidden="true">
+    <img class="hero-volt__art" data-cine-parallax="0.15"
+      src="/images/photos/residence-dusk-1396122-2000.webp"
+      srcset="/images/photos/residence-dusk-1396122-640.webp 640w, /images/photos/residence-dusk-1396122-1200.webp 1200w, /images/photos/residence-dusk-1396122-2000.webp 2000w"
+      sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
     <div class="hero-volt__scrim" aria-hidden="true"></div>
     <div class="hero-volt__content">
       <span class="hero-volt__eyebrow" data-reveal-volt="rise">Residential Solar</span>
@@ -101,8 +104,11 @@
         <p class="prose-volt" style="margin-top:1.5rem">Adding battery storage lets a home use its own solar production after sunset and during outages, rather than exporting it back to the grid at a lower rate.</p>
         <a class="btn-volt btn-volt--outline" href="/battery-storage.html" style="margin-top:1.5rem">Explore Battery Storage</a>
       </div>
-      <div class="art-frame-volt" data-reveal-volt="rise">
-        <img src="/images/art/battery-storage.svg" alt="Line illustration of a residential battery storage cabinet" loading="lazy">
+      <div class="art-frame-volt cine-zoom-volt" data-reveal-volt="rise">
+        <img src="/images/photos/energy-towers-dusk-3334038-1200.webp"
+          srcset="/images/photos/energy-towers-dusk-3334038-640.webp 640w, /images/photos/energy-towers-dusk-3334038-1200.webp 1200w, /images/photos/energy-towers-dusk-3334038-2000.webp 2000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Energy infrastructure silhouetted at dusk" loading="lazy">
       </div>
     </div>
   </section>

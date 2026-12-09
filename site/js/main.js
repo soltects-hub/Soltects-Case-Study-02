@@ -55,28 +55,46 @@ function initNav() {
 }
 
 /* ---------- Scroll reveals ---------- */
+// A revealed section may carry a Ken Burns-style zoom image (.cine-zoom-volt or
+// .cine-band-volt) — this finds it so the zoom can ride the same ScrollTrigger
+// as the section's own fade/rise, instead of a second, independently-timed pass.
+function zoomTargetFor(el) {
+  if (el.matches('.cine-band-volt')) return el.querySelector('.cine-band-volt__img');
+  if (el.matches('.cine-zoom-volt')) return el.querySelector('img');
+  const nested = el.querySelector('.cine-zoom-volt img, .cine-band-volt__img');
+  return nested || null;
+}
+
 function initReveals() {
   const items = document.querySelectorAll('[data-reveal-volt]');
   if (!items.length) return;
   if (!gsapReady || reduceMotion) {
-    items.forEach((el) => el.style.opacity = '1');
+    items.forEach((el) => {
+      el.style.opacity = '1';
+      const img = zoomTargetFor(el);
+      if (img) img.style.transform = 'none';
+    });
     return;
   }
   const tweens = new Map();
   items.forEach((el) => {
+    const img = zoomTargetFor(el);
+    if (img) window.gsap.set(img, { scale: 1.22 });
+    const tl = window.gsap.timeline({
+      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+    });
     // Intentionally animates opacity (not GSAP's autoAlpha): autoAlpha also
     // toggles visibility:hidden pre-reveal, which removes focusable children
     // from the tab order entirely — a keyboard user tabbing to this section
     // before it scrolls into view would have it (and everything in it)
     // silently skipped. Plain opacity keeps it focusable throughout.
-    const tween = window.gsap.fromTo(el,
+    tl.fromTo(el,
       { opacity: 0, y: el.getAttribute('data-reveal-volt') === 'rise' ? 48 : 0 },
-      {
-        opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-      }
+      { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' },
+      0
     );
-    tweens.set(el, tween);
+    if (img) tl.to(img, { scale: 1, duration: 1.6, ease: 'power2.out' }, 0);
+    tweens.set(el, tl);
   });
   // Safety net: if focus still lands inside a section before ScrollTrigger
   // has fired (e.g. an instant, non-scroll-event jump), force it to its
@@ -87,6 +105,83 @@ function initReveals() {
       tweens.get(el).progress(1);
     }
   });
+}
+
+/* ---------- Parallax depth (hero art, cinematic image bands) ---------- */
+function initParallax() {
+  const items = document.querySelectorAll('[data-cine-parallax]');
+  if (!items.length || !gsapReady || reduceMotion) return;
+  items.forEach((el) => {
+    const factor = parseFloat(el.getAttribute('data-cine-parallax')) || 0.1;
+    const section = el.closest('section') || el.parentElement;
+    window.gsap.to(el, {
+      yPercent: factor * 100,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+}
+
+/* ---------- Split-text headline reveal ---------- */
+// Wraps each word of an element's text in nested spans (outer: overflow-hidden
+// clip window; inner: the element GSAP actually moves) while preserving any
+// inline markup inside it (e.g. the <em> in the hero headline). Progressive
+// enhancement only: CSS only hides the inner spans pre-reveal when html.js-volt
+// is present, so a no-JS visit (where this never runs) always sees plain text.
+function splitWords(root) {
+  function wrapTextNode(node) {
+    const parts = node.textContent.split(/(\s+)/);
+    const frag = document.createDocumentFragment();
+    parts.forEach((part) => {
+      if (part === '') return;
+      if (/^\s+$/.test(part)) {
+        frag.appendChild(document.createTextNode(part));
+      } else {
+        const outer = document.createElement('span');
+        outer.className = 'split-volt__word';
+        const inner = document.createElement('span');
+        inner.textContent = part;
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+      }
+    });
+    node.replaceWith(frag);
+  }
+  function walk(node) {
+    Array.from(node.childNodes).forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) wrapTextNode(child);
+      else if (child.nodeType === Node.ELEMENT_NODE) walk(child);
+    });
+  }
+  walk(root);
+}
+
+function initSplitText() {
+  const items = document.querySelectorAll('[data-split-volt]');
+  if (!items.length || !gsapReady || reduceMotion) return;
+  items.forEach((el) => {
+    splitWords(el);
+    const words = el.querySelectorAll('.split-volt__word > span');
+    if (!words.length) return;
+    window.gsap.to(words, {
+      y: '0%', duration: 1, ease: 'power3.out', stagger: 0.025,
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    });
+  });
+}
+
+/* ---------- Energy-flow progress rail (homepage) ---------- */
+function initEnergyTrail() {
+  const fill = document.querySelector('[data-energy-trail]');
+  if (!fill || reduceMotion) return;
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    fill.style.height = `${pct * 100}%`;
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
 }
 
 /* ---------- Custom cursor (pointer: fine only) ---------- */
@@ -317,6 +412,9 @@ async function initHeroScene() {
 initHeader();
 initNav();
 initReveals();
+initSplitText();
+initParallax();
+initEnergyTrail();
 initCursor();
 initEcosystem();
 initGallery();
@@ -325,3 +423,13 @@ initCalculator();
 initConsultForm();
 initFloatingUI();
 initHeroScene();
+
+// DOM mutations from initSplitText() (and the custom webfonts loading in) can
+// shift element positions after ScrollTrigger first measured them; one refresh
+// once layout has settled keeps every trigger's start/end position accurate.
+if (gsapReady && window.ScrollTrigger) {
+  window.ScrollTrigger.refresh();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => window.ScrollTrigger.refresh());
+  }
+}

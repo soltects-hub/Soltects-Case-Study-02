@@ -27,7 +27,7 @@ html.js-volt [data-reveal-volt="mask"] { clip-path: inset(0 0 100% 0); }
 .header-volt[data-solid="false"] .brand-volt strong,
 .header-volt[data-solid="false"] .brand-volt span { color: var(--ivory); }
 .header-volt[data-solid="false"] .brand-volt span { color: rgba(244,243,237,0.65); }
-.header-volt[data-solid="true"] { background: rgba(244,243,237,0.94); padding-block: var(--space-2); box-shadow: var(--shadow-soft); }
+.header-volt[data-solid="true"] { background: var(--ivory); padding-block: var(--space-2); box-shadow: var(--shadow-soft); }
 .header-volt__actions { display: flex; align-items: center; gap: var(--space-3); }
 .menu-toggle-volt {
   display: inline-flex; align-items: center; gap: 0.6em;
@@ -81,7 +81,13 @@ html.js-volt [data-reveal-volt="mask"] { clip-path: inset(0 0 100% 0); }
   position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
   overflow: hidden; background: var(--midnight); color: var(--ivory);
 }
-.hero-volt--inner { min-height: 58svh; }
+/* min-height has a rem floor (not just svh) and the content block gets explicit
+   chrome clearance, so a long, 3-line service-page headline can never be pushed
+   up far enough to collide with the fixed banner+header above it (the same
+   chrome-height problem fixed elsewhere via the +6rem convention — see
+   .article-volt padding-top across the informational pages). */
+.hero-volt--inner { min-height: max(58svh, 42rem); }
+.hero-volt--inner .hero-volt__content { padding-top: calc(var(--space-7) + 6rem); }
 .hero-volt__art { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-volt__canvas { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 800ms var(--ease-volt); }
 .hero-volt__canvas[data-ready="true"] { opacity: 1; }
@@ -300,3 +306,92 @@ html:not(.js-volt) .process-volt__step { flex-basis: auto; margin-bottom: var(--
 
 .text-balance { text-wrap: balance; }
 .center-col-volt { text-align: center; max-width: 42rem; margin-inline: auto; }
+
+/* ============================= Cinematic VFX system =============================
+   All effects here are scroll-intentional (tied to real content: a section entering
+   view, scroll progress through the page) rather than ambient decoration, and every
+   one has a static, fully-visible fallback with no JS and under
+   prefers-reduced-motion — see main.js initCineFX() for the driving logic. */
+
+/* Ken Burns-style push-in on art-frame photography: the image starts slightly
+   scaled up and settles to natural size as its section reveals, driven by the same
+   ScrollTrigger as the section's fade/rise (initReveals in main.js), not a separate
+   decorative pass. Falls back to a static, fully-settled image with no JS. */
+.cine-zoom-volt img { will-change: transform; }
+html:not(.js-volt) .cine-zoom-volt img { transform: none !important; }
+
+/* Parallax depth: subtle translateY driven by scroll progress through the element's
+   own section, applied only to elements carrying data-cine-parallax (hero art,
+   image-band backgrounds). The CSS scale buffer below gives the image enough extra
+   coverage that the parallax range never exposes an edge. */
+.hero-volt__art[data-cine-parallax] { transform: scale(1.22); }
+html:not(.js-volt) .hero-volt__art[data-cine-parallax] { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-volt__art[data-cine-parallax] { transform: none; }
+}
+
+/* Cinematic image band — full-bleed photo strip with scrim + caption tag, used to
+   give a card-row section (e.g. EV charging) its own visual identity in the
+   homepage's visual journey. */
+.cine-band-volt { position: relative; margin-top: var(--space-6); margin-bottom: var(--space-6); border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21/9; }
+.cine-band-volt__img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.22); will-change: transform; }
+html:not(.js-volt) .cine-band-volt__img { transform: none; }
+.cine-band-volt__scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,27,26,0.8) 0%, rgba(16,27,26,0.2) 55%, rgba(16,27,26,0) 80%); }
+.cine-band-volt__tag { position: absolute; left: var(--space-4); bottom: var(--space-4); right: var(--space-4); color: #fff; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; max-width: 28ch; }
+@media (max-width: 640px) { .cine-band-volt { aspect-ratio: 4/5; } }
+@media (prefers-reduced-motion: reduce) { .cine-band-volt__img { transform: none !important; } }
+
+/* Split-text headline reveal: main.js wraps each word of [data-split-volt] in a
+   span.split-volt__word at runtime (progressive enhancement only — plain text with
+   no wrapper is used whenever JS does not run). Each word is clipped and animated
+   independently for a staggered cinematic reveal rather than a single block fade. */
+.split-volt__word { display: inline-block; overflow: hidden; vertical-align: top; }
+.split-volt__word > span { display: inline-block; will-change: transform; }
+html.js-volt [data-split-volt] .split-volt__word > span { transform: translateY(110%); }
+html:not(.js-volt) [data-split-volt] .split-volt__word > span { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-split-volt] .split-volt__word > span { transform: none !important; }
+}
+
+/* Energy-flow progress rail (homepage only, desktop) — a slim fixed vertical line
+   whose lime fill tracks overall scroll progress, visualizing the brief's "energy
+   flows connect different sections" through one continuous, literal thread rather
+   than a purely decorative animation. */
+.energy-trail-volt {
+  position: fixed; left: var(--space-3); top: 50%; transform: translateY(-50%);
+  width: 2px; height: min(42vh, 420px); background: rgba(244,243,237,0.1);
+  border-radius: 999px; z-index: 60; overflow: hidden;
+}
+.energy-trail-volt__fill {
+  position: absolute; left: 0; top: 0; width: 100%; height: 0%;
+  background: linear-gradient(to bottom, var(--lime), var(--lime-deep));
+  box-shadow: 0 0 12px rgba(197,232,108,0.6);
+}
+@media (max-width: 1080px), (prefers-reduced-motion: reduce) { .energy-trail-volt { display: none; } }
+
+/* Atmospheric glow — soft, slow-drifting radial blobs confined to midnight sections,
+   standing in for "atmospheric particles / light streaks" at a fraction of the cost
+   of a canvas particle system. Purely decorative background: aria-hidden, pointer-
+   events none, disabled under reduced motion. */
+.section-volt--midnight { isolation: isolate; }
+.atmos-glow-volt { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.atmos-glow-volt::before, .atmos-glow-volt::after {
+  content: ""; position: absolute; width: 50vmax; height: 50vmax; border-radius: 50%;
+  background: radial-gradient(circle, rgba(197,232,108,0.14) 0%, rgba(197,232,108,0) 70%);
+  filter: blur(10px);
+}
+.atmos-glow-volt::before { top: -15%; left: -10%; animation: atmosDriftA 26s ease-in-out infinite; }
+.atmos-glow-volt::after { bottom: -20%; right: -10%; animation: atmosDriftB 32s ease-in-out infinite; }
+@keyframes atmosDriftA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(4%, 3%) scale(1.08); } }
+@keyframes atmosDriftB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-3%, -4%) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .atmos-glow-volt::before, .atmos-glow-volt::after { animation: none; } }
+.section-volt--midnight > *:not(.atmos-glow-volt) { position: relative; z-index: 1; }
+
+/* Dark/light section-boundary blend — a short gradient fade at the top of a midnight
+   section when it follows a light one (and vice versa at the bottom), so the cut
+   between sections reads as a graded transition rather than a hard swap. */
+.section-volt--midnight::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 120px;
+  background: linear-gradient(to bottom, rgba(244,243,237,0.06), rgba(244,243,237,0));
+  pointer-events: none; z-index: 0;
+}
